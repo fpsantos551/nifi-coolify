@@ -1,0 +1,33 @@
+services:
+  nifi:
+    image: 'apache/nifi:latest'
+    container_name: nifi
+    hostname: nifi.tirusassessoria.com  # Mude para seu domínio se quiser
+    ports:
+      - '8443:8443'  # Porta HTTPS do NiFi
+    environment:
+      - NIFI_WEB_HTTPS_PORT=8443
+      - SINGLE_USER_CREDENTIALS_USERNAME=admin  # Usuário padrão (mude se quiser)
+      - SINGLE_USER_CREDENTIALS_PASSWORD=610kL3thcS  # Senha padrão (mude para algo seguro!)
+    volumes:
+      - 'nifi-database:/opt/nifi/nifi-current/database_repository'
+      - 'nifi-logs:/opt/nifi/nifi-current/logs'
+      - 'nifi-conf:/opt/nifi/nifi-current/conf'
+      - 'nifi-nar-extensions:/opt/nifi/nifi-current/nar_extensions'
+      - 'nifi-provenance:/opt/nifi/nifi-current/provenance_repository'
+      - 'nifi-python-extensions:/opt/nifi/nifi-current/python_extensions'
+      - 'nifi-state:/opt/nifi/nifi-current/state'
+      - 'nifi-content:/opt/nifi/nifi-current/content_repository'
+      - 'nifi-flowfile:/opt/nifi/nifi-current/flowfile_repository'
+    restart: unless-stopped
+
+volumes:
+  nifi-database:
+  nifi-logs:
+  nifi-conf:
+  nifi-nar-extensions:
+  nifi-provenance:
+  nifi-python-extensions:
+  nifi-state:
+  nifi-content:
+  nifi-flowfile:
